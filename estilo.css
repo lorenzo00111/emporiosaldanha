@@ -120,7 +120,7 @@
   /* Véu escuro por cima do vídeo (z-index 1, abaixo do texto): garante a leitura do texto */
   .topo::before {
     content: ""; position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: max(18rem, 46vh); height: max(18rem, 46svh);
-    background: linear-gradient(rgba(23, 17, 14, .25), rgba(23, 17, 14, .1) 40%, rgba(23, 17, 14, .55));
+    background: linear-gradient(rgba(23, 17, 14, .25), rgba(23, 17, 14, .2) 40%, rgba(23, 17, 14, .65));
     pointer-events: none;
   }
   .topo-video { position: relative; background: var(--noite); }
@@ -409,3 +409,65 @@
     @keyframes gira-prato { to { rotate: 360deg; } }
   }
   @media (prefers-reduced-motion: reduce) { .dif-antes { display: none; } }
+
+  /* ===== Ajustes de celular (v13): 360, 390 e 430 px. Fica no fim para vencer as regras acima. ===== */
+  @media (max-width: 859px) {
+    .cards { max-width: 30rem; }
+    .indice a, .menu a { min-height: 44px; display: inline-flex; align-items: center; }
+    .menu a { display: flex; }
+    .icone, .abre-menu { width: 44px; height: 44px; }
+    .ficha p { overflow-wrap: anywhere; }
+    .whats { bottom: max(1rem, env(safe-area-inset-bottom)); }
+    /* Presentes: a coluna única era "auto" e crescia até a largura mínima da cesta (width="1000", teto 270) + árvore (width="300"), ~582 px, estourando a tela. minmax(0, 1fr) prende a coluna à largura da tela. */
+    .presentes .wrap { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 599px) {
+    .wrap { width: calc(100% - 2.5rem); }
+    .miudo { font-size: .78rem; letter-spacing: .22em; }
+    .acoes { flex-direction: column; }
+    .botao { width: 100%; justify-content: center; text-align: center; min-height: 48px; letter-spacing: .14em; }
+    .mapa { justify-items: stretch; }
+    .tickets { gap: .75rem; }
+    .foto-vaga { min-height: 220px; }
+    .dif-antes { font-size: clamp(2.2rem, 10vw, 3rem); }
+    .dif-depois { font-size: clamp(2rem, 8.5vw, 3rem); }
+    .dif-itens { font-size: .95rem; }
+    .dif-itens li { padding: .65rem .75rem; }
+    /* Presentes: cesta e árvore em duas colunas iguais (metade cada), alinhadas pela base; menos vão acima delas */
+    .presentes .wrap { gap: 1.5rem; }
+    .presentes .revela > p:last-child { margin-bottom: 0; }
+    .par { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: .75rem; margin-bottom: 1.5rem; }
+    .cesta, .arvore { width: 100%; max-width: 100%; height: auto; }
+  }
+  /* 360 px: barra mais enxuta para logo, nome, "Encomendar" e menu caberem numa linha só */
+  @media (max-width: 399px) {
+    .barra { gap: .4rem; padding: .35rem .4rem; }
+    .marca { gap: .5rem; }
+    .marca-nome { font-size: 1.05rem; }
+    /* o "EMPÓRIO" pequeno é .6em do nome: sem o piso, vira 10px em 360 px */
+    .marca-nome span:first-child { font-size: max(.6875rem, .6em); }
+    .barra-acoes { gap: .35rem; }
+    .pilula { padding: .7rem .8rem; font-size: .85rem; }
+  }
+  /* Celular deitado (tela baixa): vídeo e diferencial menores para não cortar */
+  @media (max-height: 500px) and (max-width: 699px) {
+    .topo-video, .topo::before { height: 12rem; }
+  }
+  @media (max-height: 500px) and (min-width: 700px) {
+    .barra { top: 8px; margin: 8px auto; }
+    .topo h1 { font-size: 2rem; }
+    .topo-grade { gap: .7rem; }
+    .frase { font-size: 1.25rem; }
+    .acoes { margin-top: .5rem; }
+    .botao { padding: .7rem 1.1rem; }
+  }
+  @media (max-height: 560px) {
+    .dif-palco { min-height: 0; }
+    .dif-antes { top: 10%; font-size: clamp(1.8rem, 9vh, 3rem); }
+    .dif-depois { bottom: 4%; font-size: clamp(1.6rem, 9vh, 3rem); }
+    .dif-itens { font-size: .85rem; }
+    .dif-itens li { padding: .45rem .6rem; }
+    .dif-itens li:nth-child(1), .dif-itens li:nth-child(2) { top: 12%; }
+    .dif-itens li:nth-child(3), .dif-itens li:nth-child(4) { top: 56%; }
+    .dif-prato { top: calc(52% - var(--p) * 5%); width: min(40vw, 46vh); }
+  }
