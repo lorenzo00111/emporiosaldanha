@@ -1,30 +1,17 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Empório Saldanha · Curitiba (prévia)</title>
 <meta name="description" content="Empório Saldanha, Curitiba: vinhos, queijos, frios, gourmet, cereais, churrasco e congelados. Encomendas pelo WhatsApp.">
 <link rel="stylesheet" href="estilo.css">
 <script>
-  // Intro só 1x por aba, sem âncora na URL e sem pedido de menos movimento. As classes escondem os textos antes da 1ª pintura.
-  (function () {
-    var d = document.documentElement, vista = '1';
-    d.classList.add('tem-js');
-    try { vista = sessionStorage.getItem('introVideoSaldanha'); } catch (e) {}
-    // ?intro no endereço força a abertura (para mostrar ao cliente mesmo com animações desligadas no sistema)
-    if (/[?&]intro\b/.test(location.search) || (!vista && !location.hash && window.matchMedia && matchMedia('(prefers-reduced-motion: no-preference)').matches)) {
-      d.classList.add('intro', 'trava');
-      // rede de segurança: se o script do fim da página falhar, a página aparece mesmo assim
-      setTimeout(function () { d.classList.remove('intro', 'trava'); }, 15000);
-    }
-  })();
+  document.documentElement.classList.add('tem-js');
 </script>
 </head>
 <body>
-
-<button class="pular" type="button" hidden>Pular intro</button>
 
 <p class="aviso" role="note">Prévia não oficial, criada como proposta</p>
 
@@ -57,8 +44,7 @@
 <main id="inicio">
 
   <section class="topo" aria-labelledby="titulo">
-    <video class="topo-video" src="imagens/intro-garrafa.mp4" width="1344" height="768" muted autoplay playsinline preload="auto" aria-hidden="true"></video>
-    <canvas class="rotulo" aria-hidden="true"></canvas>
+    <video class="topo-video" src="imagens/topo-frios.mp4" poster="imagens/topo-frios-poster.jpg" width="1280" height="720" muted autoplay loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
     <div class="wrap topo-grade">
       <div class="topo-nome">
         <h1 id="titulo"><span class="l1">Empório</span> <span class="l2">Saldanha</span></h1>
@@ -83,7 +69,7 @@
       <p class="dif-antes" aria-hidden="true">Direto do balcão</p>
       <svg class="dif-linhas" aria-hidden="true"></svg>
       <h2 id="dif-titulo" class="dif-depois">O diferencial</h2>
-      <img class="dif-prato" src="imagens/frios.jpg" alt="" width="600" height="600">
+      <img class="dif-prato" src="imagens/diferencial-prato.jpg" alt="" width="600" height="600">
       <ul class="dif-itens">
         <li>Frios fatiados na hora</li>
         <li>Encomendas pelo WhatsApp</li>
@@ -122,7 +108,7 @@
         <article class="card revela" id="vinhos">
           <span class="num" aria-hidden="true">01</span>
           <figure>
-            <img src="imagens/vinhos.jpg" alt="Garrafas de vinho em prateleira de madeira" loading="lazy">
+            <img src="imagens/card-vinhos.jpg" alt="Garrafas de vinho em prateleira de madeira" loading="lazy">
           </figure>
           <h3>Vinhos</h3>
           <p>Vinhos selecionados para o dia a dia e para presentear.</p>
@@ -130,7 +116,7 @@
         <article class="card revela" id="queijos">
           <span class="num" aria-hidden="true">02</span>
           <figure>
-            <img src="imagens/queijos.jpg" alt="Queijos variados sobre balcão de madeira" loading="lazy">
+            <img src="imagens/card-queijos.jpg" alt="Queijos variados sobre balcão de madeira" loading="lazy">
           </figure>
           <h3>Queijos</h3>
           <p>Tradicionais e especiais, no balcão refrigerado.</p>
@@ -138,7 +124,7 @@
         <article class="card revela" id="frios">
           <span class="num" aria-hidden="true">03</span>
           <figure>
-            <img src="imagens/frios.jpg" alt="Presunto cru, salame e mortadela fatiados sobre papel manteiga" loading="lazy">
+            <img src="imagens/card-frios.jpg" alt="Presunto cru, salame e mortadela fatiados" loading="lazy">
           </figure>
           <h3>Frios</h3>
           <p>Frios e embutidos, fatiados na hora.</p>
@@ -170,6 +156,8 @@
         <p><span class="confirmar">[Cestas de presente: a confirmar]</span> <span class="confirmar">[Entrega: a confirmar]</span></p>
       </div>
       <div class="presentes-arvore">
+        <div class="par">
+        <img class="cesta" src="imagens/presentes-cesta.jpg" alt="Cesta de Natal com vinho, frios e queijo, laço vinho" width="1000" height="1246" loading="lazy">
         <svg class="arvore" viewBox="0 0 300 412" width="300" height="412" aria-hidden="true" focusable="false">
           <defs>
             <!-- Copa: 4 camadas com recorte de galhos na base; luz vem da esquerda -->
@@ -314,6 +302,7 @@
             <path d="M151 368C142 359 138 368 149 370ZM151 368C160 359 164 368 153 370Z" fill="#fbf5ea"/><circle cx="151" cy="368.5" r="2" fill="#d6c7aa"/>
           </g>
         </svg>
+        </div>
         <a class="botao cheio" href="https://wa.me/5541998501890" target="_blank" rel="noopener">Encomendar presentes</a>
       </div>
     </div>
@@ -344,7 +333,7 @@
             <h3>Endereço</h3>
             <address style="font-style: normal;">
               <p>Rua Antônio Escorsin, 859, <span class="confirmar">[loja 1 ou sala 01: a confirmar]</span></p>
-              <p><span class="confirmar">[Bairro e CEP a confirmar]</span></p>
+              <p><span class="confirmar">[Santa Felicidade, CEP 82015-750: a confirmar]</span></p>
               <p>Curitiba, PR</p>
             </address>
           </div>
@@ -354,7 +343,10 @@
             <p><span class="confirmar">[Horário exato a confirmar]</span></p>
             <p><span class="confirmar">[Segunda-feira a confirmar]</span></p>
           </div>
-          <div class="mapa-vago" role="img" aria-label="Espaço reservado para o mapa">Mapa da loja<br>(entra após confirmar o endereço completo)</div>
+          <div class="mapa">
+            <iframe src="https://www.google.com/maps?q=-25.414417,-49.338747&amp;z=17&amp;output=embed" title="Mapa com a localização do Empório Saldanha, Rua Antônio Escorsin, 859, Curitiba" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <a class="botao" href="https://maps.app.goo.gl/s18fRGcr3HxR18Qw5" target="_blank" rel="noopener">Como chegar</a>
+          </div>
           <div class="ficha">
             <h3>Encomendas</h3>
             <p>WhatsApp: (41) 99850-1890</p>
